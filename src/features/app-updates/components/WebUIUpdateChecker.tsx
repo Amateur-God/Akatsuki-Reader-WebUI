@@ -67,8 +67,8 @@ export const WebUIUpdateChecker = () => {
 
     const changelogUrl =
         updateStatus.info?.channel === WebUiChannel.Stable
-            ? 'https://github.com/Suwayomi/Suwayomi-WebUI/releases/latest'
-            : 'https://github.com/Suwayomi/Suwayomi-WebUI/blob/master/CHANGELOG.md';
+            ? 'https://github.com/Amateur-God/Akatsuki-Reader-WebUI/releases/latest'
+            : 'https://github.com/Amateur-God/Akatsuki-Reader-WebUI/releases';
 
     const newVersion = aboutWebUI?.tag;
     const isSameAsCurrent = !newVersion || !webUIVersion || webUIVersion === newVersion;

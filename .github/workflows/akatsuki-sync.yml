@@ -1,0 +1,58 @@
+name: Akatsuki upstream sync
+
+# Merges each new stable Suwayomi-WebUI release (tags v*) into akatsuki, then starts a release.
+# A merge conflict fails the run; resolve it by hand.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: akatsuki-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  UPSTREAM_URL: https://github.com/Suwayomi/Suwayomi-WebUI.git
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: akatsuki
+          fetch-depth: 0
+
+      - name: Merge the newest upstream release
+        id: merge
+        run: |
+          git fetch --quiet --tags "$UPSTREAM_URL"
+          tag=$(git tag -l 'v*' --sort=-v:refname | head -n1)
+          echo "Newest upstream release: $tag"
+          if git merge-base --is-ancestor "$tag" HEAD; then
+            echo "Already merged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-edit -m "Merge upstream $tag" "$tag"; then
+            git diff --name-only --diff-filter=U
+            echo "::error::Merging $tag conflicts; merge it by hand"
+            exit 1
+          fi
+          echo "$tag" > .akatsuki/upstream-base
+          git add .akatsuki/upstream-base
+          git commit --quiet -m "Upstream base $tag"
+          git push origin HEAD:akatsuki
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      - name: Start a release
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run akatsuki-release.yml --ref akatsuki

@@ -1,0 +1,71 @@
+name: Akatsuki release
+
+# Builds the WebUI and publishes it as release r<commit count>, with the zip and md5sum the
+# Akatsuki Reader Server downloads (WebUIFlavor WEBUI points at this repository).
+
+on:
+  push:
+    branches: [akatsuki]
+  workflow_dispatch:
+
+concurrency:
+  group: akatsuki-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: akatsuki
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+
+      - uses: pnpm/action-setup@v4.2.0
+        with:
+          version: 11.1.2
+
+      - name: Work out the version
+        id: version
+        run: |
+          echo "tag=r$(git rev-list HEAD --count)" >> "$GITHUB_OUTPUT"
+          echo "base=$(cat .akatsuki/upstream-base)" >> "$GITHUB_OUTPUT"
+
+      - name: Skip a version that is already released
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          pnpm build
+          mkdir -p buildZip
+          pnpm build-zip
+          pnpm build-md5
+          ls -l buildZip
+
+      - name: Publish the release
+        if: steps.exists.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Akatsuki Reader WebUI ${{ steps.version.outputs.tag }}
+          body: |
+            Akatsuki Reader WebUI, based on Suwayomi-WebUI (upstream base: `${{ steps.version.outputs.base }}`).
+            The Akatsuki Reader Server installs and updates it on its own.
+          files: |
+            buildZip/*.zip
+            buildZip/md5sum
