@@ -6,6 +6,8 @@ name: Akatsuki release
 on:
   push:
     branches: [akatsuki]
+    # Docs, the wiki and branding images don't change the build
+    paths-ignore: ["**.md", "wiki/**", ".github/branding/**", ".github/workflows/akatsuki-wiki.yml"]
   workflow_dispatch:
 
 concurrency:
