@@ -897,6 +897,10 @@ msgstr "Check for new cover and details when updating library"
 msgid "Check out"
 msgstr "Check out"
 
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "Check passed, the paused downloads are queued again"
+msgstr "Check passed, the paused downloads are queued again"
+
 #: src/features/app-updates/components/VersionInfo.tsx
 msgid "Checking for update"
 msgstr "Checking for update"
@@ -955,6 +959,11 @@ msgstr "Close"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Cloudflare bypass"
 msgstr "Cloudflare bypass"
+
+#. placeholder {0}: challenge.host
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "Cloudflare check needed for {0}. Downloads from it are paused."
+msgstr "Cloudflare check needed for {0}. Downloads from it are paused."
 
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Color filter blend mode"
@@ -1059,6 +1068,10 @@ msgstr "Could not add extension store"
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Could not add manga to library!"
 msgstr "Could not add manga to library!"
+
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "Could not ask the server"
+msgstr "Could not ask the server"
 
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Could not check for duplicated manga in your library.\n"
@@ -1504,6 +1517,10 @@ msgstr "Disconnected"
 msgid "Discord"
 msgstr "Discord"
 
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "Dismiss"
+msgstr "Dismiss"
+
 #: src/base/components/GridLayouts.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1531,6 +1548,7 @@ msgstr "Does not work when marking multiple manga as read at once"
 msgid "Don't show this dialog again"
 msgstr "Don't show this dialog again"
 
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
 #: src/features/migration/screens/MigrationExecute.tsx
 msgid "Done"
 msgstr "Done"
@@ -3631,6 +3649,10 @@ msgstr "SOCKS username"
 msgid "SOCKS version"
 msgstr "SOCKS version"
 
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "Solve"
+msgstr "Solve"
+
 #: src/base/components/feedback/ErrorBoundary.tsx
 msgid "Something went wrong\n"
 "An error occurred that we cannot recover from"
@@ -3899,6 +3921,10 @@ msgid "The previous chapter has a different scanlator than the current one.\n"
 msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
+
+#: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
+msgid "The server has no clearance yet; finish the check in the opened page first"
+msgstr "The server has no clearance yet; finish the check in the opened page first"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "The theme name must be unique and has a limit of 16 characters"

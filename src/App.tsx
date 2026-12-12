@@ -19,6 +19,7 @@ import { DefaultNavBar } from '@/features/navigation-bar/components/DefaultNavBa
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { WebUIUpdateChecker } from '@/features/app-updates/components/WebUIUpdateChecker.tsx';
 import { ServerUpdateChecker } from '@/features/app-updates/components/ServerUpdateChecker.tsx';
+import { AkatsukiChallengeBanner } from '@/features/akatsuki/components/AkatsukiChallengeBanner.tsx';
 import { lazyLoadFallback } from '@/base/utils/LazyLoad.tsx';
 import { ErrorBoundary } from '@/base/components/feedback/ErrorBoundary.tsx';
 import { useNavBarContext } from '@/features/navigation-bar/NavbarContext.tsx';
@@ -413,6 +414,7 @@ export const App: React.FC = () => (
         <AuthGuard>
             <InitializeGuard>
                 <ServerUpdateChecker />
+                <AkatsukiChallengeBanner />
                 <WebUIUpdateChecker />
                 <InitialBackgroundRequests />
                 <BackgroundSubscriptions />
