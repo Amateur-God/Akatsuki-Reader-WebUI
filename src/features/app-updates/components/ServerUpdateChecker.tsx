@@ -22,6 +22,7 @@ import { useLocalStorage } from '@/base/hooks/useStorage.tsx';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { STABLE_EMPTY_OBJECT } from '@/base/Base.constants.ts';
 import { SubpathUtil } from '@/lib/utils/SubpathUtil.ts';
+import { useAkatsukiServerUpdate } from '@/features/akatsuki/AkatsukiServerUpdate.tsx';
 
 const disabledUpdateCheck = () => Promise.resolve();
 
@@ -46,6 +47,8 @@ export const ServerUpdateChecker = () => {
     });
 
     const { data } = requestManager.useGetAbout();
+    // Akatsuki: update in place when the server's updater allows it
+    const akatsukiUpdate = useAkatsukiServerUpdate();
     const { aboutServer } = data ?? STABLE_EMPTY_OBJECT;
 
     const selectedServerChannelInfo = serverUpdateCheckData?.checkForServerUpdates?.find(
@@ -100,6 +103,20 @@ export const ServerUpdateChecker = () => {
 
         if (!updateChecker.handleUpdate) {
             return null;
+        }
+
+        // Akatsuki: update in place when the server's updater allows it
+        if (akatsukiUpdate.canUpdate) {
+            return (
+                <VersionUpdateInfoDialog
+                    info={t`Server version ${selectedServerChannelInfo.tag} is available. The server restarts after updating.`}
+                    actionTitle={akatsukiUpdate.updating ? t`Updating…` : t`Update now`}
+                    onAction={akatsukiUpdate.update}
+                    disabled={akatsukiUpdate.updating}
+                    changelogUrl={selectedServerChannelInfo.url}
+                    updateCheckerProps={['server', checkForUpdate, selectedServerChannelInfo?.tag]}
+                />
+            );
         }
 
         return (

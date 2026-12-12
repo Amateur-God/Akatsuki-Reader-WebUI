@@ -1257,6 +1257,10 @@ msgstr "Could not search source"
 msgid "Could not start sync"
 msgstr "Could not start sync"
 
+#: src/features/akatsuki/AkatsukiServerUpdate.tsx
+msgid "Could not start the update"
+msgstr "Could not start the update"
+
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Could not stop global update"
 msgstr "Could not stop global update"
@@ -3468,6 +3472,11 @@ msgstr "Server version"
 msgid "Server version {0} ({1}) available for download"
 msgstr "Server version {0} ({1}) available for download"
 
+#. placeholder {0}: selectedServerChannelInfo.tag
+#: src/features/app-updates/components/ServerUpdateChecker.tsx
+msgid "Server version {0} is available. The server restarts after updating."
+msgstr "Server version {0} is available. The server restarts after updating."
+
 #. placeholder {0}: aboutServer?.buildType
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 msgid "Server was updated to version {version} ({0})"
@@ -4190,6 +4199,11 @@ msgstr "Update interval"
 msgid "Update library"
 msgstr "Update library"
 
+#: src/features/akatsuki/AkatsukiServerUpdate.tsx
+#: src/features/app-updates/components/ServerUpdateChecker.tsx
+msgid "Update now"
+msgstr "Update now"
+
 #: src/features/extension/Extensions.constants.ts
 msgid "Update pending"
 msgstr "Update pending"
@@ -4201,6 +4215,10 @@ msgstr "Update progress after manually marking as read"
 #: src/features/tracker/screens/TrackingSettings.tsx
 msgid "Update progress after reading"
 msgstr "Update progress after reading"
+
+#: src/features/akatsuki/AkatsukiServerUpdate.tsx
+msgid "Update to {tag}"
+msgstr "Update to {tag}"
 
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
@@ -4215,6 +4233,15 @@ msgstr "Updates"
 #: src/features/extension/Extensions.constants.ts
 msgid "Updating"
 msgstr "Updating"
+
+#: src/features/akatsuki/AkatsukiServerUpdate.tsx
+msgid "Updating the server. It restarts in a minute or two; reload this page then."
+msgstr "Updating the server. It restarts in a minute or two; reload this page then."
+
+#: src/features/akatsuki/AkatsukiServerUpdate.tsx
+#: src/features/app-updates/components/ServerUpdateChecker.tsx
+msgid "Updating…"
+msgstr "Updating…"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Uploading"

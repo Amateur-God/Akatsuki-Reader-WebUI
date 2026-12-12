@@ -24,6 +24,7 @@ import { epochToDate } from '@/base/utils/DateHelper.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { DebugInformation } from '@/features/settings/components/DebugInformation.tsx';
 import Stack from '@mui/material/Stack';
+import { AkatsukiServerUpdateItem } from '@/features/akatsuki/AkatsukiServerUpdate.tsx';
 
 export function About() {
     const { t } = useLingui();
@@ -103,6 +104,10 @@ export function About() {
                         }
                     />
                 </ListItem>
+                {/* Akatsuki: update the server in place */}
+                {isServerUpdateAvailable && selectedServerChannelInfo?.tag && (
+                    <AkatsukiServerUpdateItem tag={selectedServerChannelInfo.tag} />
+                )}
                 <ListItem>
                     <ListItemText
                         primary={t`Build time`}
