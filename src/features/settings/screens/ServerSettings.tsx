@@ -63,6 +63,7 @@ import { convertToAutoBackupFlags, getAutoBackupFlagsInfo } from '@/features/bac
 import type { BackupFlagInclusionState } from '@/features/backup/Backup.types.ts';
 import { getDateString } from '@/base/utils/DateHelper.ts';
 import { ListSubheader } from '@/base/components/lists/ListSubheader.tsx';
+import { AkatsukiVpnSettings } from '@/features/akatsuki/components/AkatsukiVpnSettings.tsx';
 
 const convertSyncDataToBackupFlags = (settings: ServerSettingsType): BackupFlagInclusionState => ({
     includeManga: settings.syncDataManga,
@@ -313,6 +314,8 @@ export const ServerSettings = () => {
                     isPassword
                 />
             </List>
+            {/* Akatsuki: the server's built-in VPN */}
+            <AkatsukiVpnSettings />
             <List
                 subheader={
                     <ListSubheader component="div" id="server-settings-auth">

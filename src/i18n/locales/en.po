@@ -396,6 +396,7 @@ msgid "Active setting ({title})"
 msgstr "Active setting ({title})"
 
 #: src/base/components/settings/MutableListSetting.tsx
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
 #: src/features/extension/store/screens/ExtensionStores.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
@@ -408,6 +409,10 @@ msgstr "Add"
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Add a private note about this manga"
 msgstr "Add a private note about this manga"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Add a WireGuard config"
+msgstr "Add a WireGuard config"
 
 #: src/features/chapter/Chapter.constants.ts
 msgid "Add bookmark"
@@ -431,6 +436,10 @@ msgstr "Add To Library"
 #: src/features/tracker/components/cards/TrackerUntrackedCard.tsx
 msgid "Add tracking"
 msgstr "Add tracking"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Added {added} VPN server(s)"
+msgstr "Added {added} VPN server(s)"
 
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Added manga to library!"
@@ -663,6 +672,10 @@ msgstr "Binary file size"
 msgid "Black"
 msgstr "Black"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Block traffic when the VPN is down"
+msgstr "Block traffic when the VPN is down"
+
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Blue"
 msgstr "Blue"
@@ -768,6 +781,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/base/components/settings/SelectSetting.tsx
 #: src/base/components/settings/text/TextSettingDialog.tsx
 #: src/base/components/settings/TimeSetting.tsx
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
 #: src/features/backup/component/BackupFlagInclusionDialog.tsx
 #: src/features/backup/component/BackupValidationDialog.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -1001,6 +1015,10 @@ msgstr "Completed"
 msgid "Compression level"
 msgstr "Compression level"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Config"
+msgstr "Config"
+
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
 msgstr "Connect timeout"
@@ -1065,6 +1083,11 @@ msgstr "Copy"
 msgid "Copy index url"
 msgstr "Copy index url"
 
+#. placeholder {0}: file.name
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Could not add {0}"
+msgstr "Could not add {0}"
+
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Could not add extension store"
 msgstr "Could not add extension store"
@@ -1073,9 +1096,17 @@ msgstr "Could not add extension store"
 msgid "Could not add manga to library!"
 msgstr "Could not add manga to library!"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Could not add the VPN server"
+msgstr "Could not add the VPN server"
+
 #: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
 msgid "Could not ask the server"
 msgstr "Could not ask the server"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Could not change the VPN settings"
+msgstr "Could not change the VPN settings"
 
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Could not check for duplicated manga in your library.\n"
@@ -1194,6 +1225,10 @@ msgstr "Could not migrate manga"
 msgid "Could not open random entry"
 msgstr "Could not open random entry"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Could not remove {name}"
+msgstr "Could not remove {name}"
+
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "Could not remove all downloads from the queue"
 msgstr "Could not remove all downloads from the queue"
@@ -1264,6 +1299,10 @@ msgstr "Could not start the update"
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Could not stop global update"
 msgstr "Could not stop global update"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Could not switch VPN server"
+msgstr "Could not switch VPN server"
 
 #: src/features/manga/Manga.constants.ts
 #: src/features/tracker/components/TrackerSearch.tsx
@@ -1779,6 +1818,11 @@ msgstr "Exclude: {excludedSyncDataText}"
 msgid "Excluded"
 msgstr "Excluded"
 
+#. placeholder {0}: vpn.exitIp
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "exit IP {0}"
+msgstr "exit IP {0}"
+
 #: src/features/reader/hotkeys/settings/components/ReaderSettingHotkey.tsx
 #: src/features/reader/overlay/navigation/components/ReaderExitButton.tsx
 msgid "Exit reader"
@@ -2155,6 +2199,10 @@ msgstr "In case no MIME-Type is defined, the \"default\" one will be used for th
 msgid "In Library"
 msgstr "In Library"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "In use"
+msgstr "In use"
+
 #: src/features/migration/components/migration-entry/MigrationEntrySearchExcludeActions.tsx
 msgid "Include"
 msgstr "Include"
@@ -2321,6 +2369,12 @@ msgstr "Large"
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Last read chapter"
 msgstr "Last read chapter"
+
+#. placeholder {0}: vpn.lastSwitch.from ?? '-'
+#. placeholder {1}: vpn.lastSwitch.to
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Last switch: {0} → {1}"
+msgstr "Last switch: {0} → {1}"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Last sync: {syncDate}"
@@ -2719,6 +2773,7 @@ msgstr "Multi"
 msgid "Multiply"
 msgstr "Multiply"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
@@ -2804,6 +2859,10 @@ msgstr "No sources installed"
 msgid "None"
 msgstr "None"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "not answering"
+msgstr "not answering"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
 msgstr "Not yet published"
@@ -2878,6 +2937,10 @@ msgstr "Offset double spreads"
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Ok"
 msgstr "Ok"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "On a Cloudflare block, repeated \"429 Too Many Requests\", or when the VPN server stops answering. At most every 5 minutes and 6 times an hour."
+msgstr "On a Cloudflare block, repeated \"429 Too Many Requests\", or when the VPN server stops answering. At most every 5 minutes and 6 times an hour."
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Oneshot"
@@ -2962,6 +3025,10 @@ msgstr "Original size"
 msgid "Other"
 msgstr "Other"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Otherwise the server goes out without the VPN (your previous proxy setting) until a VPN server answers again."
+msgstr "Otherwise the server goes out without the VPN (your previous proxy setting) until a VPN server answers again."
+
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Overlay"
 msgstr "Overlay"
@@ -2986,6 +3053,10 @@ msgstr "Parallel source requests"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Password"
 msgstr "Password"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Paste a config"
+msgstr "Paste a config"
 
 #: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "Paused — {count} remaining"
@@ -3149,6 +3220,11 @@ msgstr "Red"
 msgid "Refresh"
 msgstr "Refresh"
 
+#. placeholder {0}: server.refusedBy.join(', ')
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "refused by {0}"
+msgstr "refused by {0}"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "Releasing"
 msgstr "Releasing"
@@ -3162,6 +3238,7 @@ msgid "Remind later"
 msgstr "Remind later"
 
 #: src/base/components/settings/DateSetting.tsx
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove"
@@ -3171,6 +3248,10 @@ msgstr "Remove"
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove {0} tracking?"
 msgstr "Remove {0} tracking?"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Remove {name}?"
+msgstr "Remove {name}?"
 
 #: src/features/chapter/Chapter.constants.ts
 msgid "Remove bookmark"
@@ -3218,6 +3299,10 @@ msgstr "Reset to Default"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Response fallback"
 msgstr "Response fallback"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Restart the server"
+msgstr "Restart the server"
 
 #: src/features/backup/component/BackupValidationDialog.tsx
 msgid "Restore"
@@ -3434,6 +3519,10 @@ msgstr "Select pinned sources"
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Selected"
 msgstr "Selected"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Sends the server's traffic through one of your WireGuard configs, and switches to another when sites block or rate-limit it. Takes over the SOCKS proxy setting while on."
+msgstr "Sends the server's traffic through one of your WireGuard configs, and switches to another when sites block or rate-limit it. Takes over the SOCKS proxy setting while on."
 
 #: src/features/reader/filters/settings/components/ReaderSettingSepia.tsx
 msgid "Sepia"
@@ -3786,6 +3875,14 @@ msgstr "Successfully migrated"
 msgid "Successfully migrated manga"
 msgstr "Successfully migrated manga"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Switch automatically"
+msgstr "Switch automatically"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Switch now"
+msgstr "Switch now"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Sync"
 msgstr "Sync"
@@ -3935,9 +4032,17 @@ msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "The server deletes its copy of this WireGuard config."
+msgstr "The server deletes its copy of this WireGuard config."
+
 #: src/features/akatsuki/components/AkatsukiChallengeBanner.tsx
 msgid "The server has no clearance yet; finish the check in the opened page first"
 msgstr "The server has no clearance yet; finish the check in the opened page first"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "The server's browser (used for Cloudflare checks) started before the VPN changed; it follows after a restart."
+msgstr "The server's browser (used for Cloudflare checks) started before the VPN changed; it follows after a restart."
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "The theme name must be unique and has a limit of 16 characters"
@@ -3988,6 +4093,11 @@ msgstr "This will delete the saved search \"{savedSearch}\""
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "This will remove the tracking locally."
 msgstr "This will remove the tracking locally."
+
+#. placeholder {0}: vpn.current
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "through {0}"
+msgstr "through {0}"
 
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Tiny"
@@ -4243,6 +4353,10 @@ msgstr "Updating the server. It restarts in a minute or two; reload this page th
 msgid "Updating…"
 msgstr "Updating…"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Upload configs"
+msgstr "Upload configs"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Uploading"
 msgstr "Uploading"
@@ -4250,6 +4364,10 @@ msgstr "Uploading"
 #: src/features/settings/Settings.constants.ts
 msgid "URL"
 msgstr "URL"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Use"
+msgstr "Use"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Use a custom WebUI.\n"
@@ -4281,6 +4399,10 @@ msgstr "Use the latest released version."
 msgid "Use the version that was delivered with the server release"
 msgstr "Use the version that was delivered with the server release"
 
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "Use the VPN"
+msgstr "Use the VPN"
+
 #: src/base/components/modals/LoginDialog.tsx
 #: src/features/authentication/screens/LoginPage.tsx
 #: src/features/settings/screens/ServerSettings.tsx
@@ -4302,6 +4424,10 @@ msgstr "Version"
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Vertical"
 msgstr "Vertical"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "VPN (WireGuard)"
+msgstr "VPN (WireGuard)"
 
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"
@@ -4374,6 +4500,10 @@ msgstr "Where to start the WebUI when starting the server"
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "White"
 msgstr "White"
+
+#: src/features/akatsuki/components/AkatsukiVpnSettings.tsx
+msgid "wireproxy has no build for this server's system, so the VPN can't run here."
+msgstr "wireproxy has no build for this server's system, so the VPN can't run here."
 
 #: src/features/settings/Settings.constants.ts
 msgid "With \"Completed\" status"
