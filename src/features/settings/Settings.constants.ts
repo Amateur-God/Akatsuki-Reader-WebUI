@@ -92,7 +92,8 @@ export const SERVER_SETTINGS_METADATA_DEFAULT: MetadataServerSettings = {
 
     // themes
     locale: getPreferredISOLanguageCodes()[0],
-    appTheme: 'default',
+    // Akatsuki: the brand theme until the user picks another
+    appTheme: 'akatsuki',
     themeMode: ThemeMode.SYSTEM,
     shouldUsePureBlackMode: false,
     customThemes: {},

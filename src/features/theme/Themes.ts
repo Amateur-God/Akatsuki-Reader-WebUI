@@ -16,6 +16,43 @@ export type TBaseTheme = {
 };
 
 export const themes = {
+    // Akatsuki: the Akatsuki Reader brand theme, obsidian surfaces with Akatsuki Crimson (see .github/branding)
+    akatsuki: {
+        isCustom: false,
+        getName: () => t`Akatsuki`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#C0000C',
+                        },
+                        secondary: {
+                            main: '#3F3F46',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#FAFAFA',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#FF1018',
+                        },
+                        secondary: {
+                            main: '#A1A1AA',
+                        },
+                        background: {
+                            paper: '#121216',
+                            default: '#09090B',
+                        },
+                    },
+                },
+            },
+        },
+    },
     default: {
         isCustom: false,
         getName: () => t`Default`,

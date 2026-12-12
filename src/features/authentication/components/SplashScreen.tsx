@@ -10,7 +10,7 @@ import { useTheme } from '@mui/material/styles';
 import type { StackProps } from '@mui/material/Stack';
 import Stack from '@mui/material/Stack';
 import type { ComponentProps } from 'react';
-import { SuwayomiLogo } from '@/assets/SuwayomiLogo.tsx';
+import { AkatsukiLogo } from '@/assets/AkatsukiLogo.tsx';
 import { ServerAddressSetting } from '@/features/settings/components/ServerAddressSetting.tsx';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 
@@ -19,7 +19,7 @@ export const SplashScreen = ({
 }: {
     slots?: {
         stackProps?: StackProps;
-        logoProps?: ComponentProps<typeof SuwayomiLogo>;
+        logoProps?: ComponentProps<typeof AkatsukiLogo>;
         serverAddressProps?: StackProps;
     };
 }) => {
@@ -40,9 +40,8 @@ export const SplashScreen = ({
                 slots?.stackProps?.sx,
             )}
         >
-            <SuwayomiLogo
-                circleRingColor={theme.palette.primary.light}
-                circleFillColor={theme.palette.primary.dark}
+            <AkatsukiLogo
+                glyphColor={theme.palette.primary.main}
                 {...slots?.logoProps}
                 sx={MUIUtil.mergeSx(
                     {
