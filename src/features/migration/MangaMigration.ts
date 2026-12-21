@@ -53,11 +53,6 @@ export class MangaMigration {
             throw new Error('MangaMigration::migrate: missing chapters data');
         }
 
-        if (mode === 'migrate') {
-            // Akatsuki: the server passes it on to the apps straight away
-            await recordAkatsukiMigration(mangaToMigrate.id, mangaToMigrateTo.id);
-        }
-
         // oxlint-disable-next-line unicorn/consistent-function-scoping
         const performMigrationActions = async (...actionCreators: [boolean | undefined, MigrateActionCreator][]) => {
             const migrationActions: TupleUnion<keyof MigrateAction> = ['copy', 'cleanup'];
@@ -69,6 +64,12 @@ export class MangaMigration {
             for (const migrationAction of migrationActions) {
                 // the migration actions (copy, cleanup) are supposed to be run sequentially to ensure that the cleanup
                 // only happens in case the copy succeeded
+
+                if (migrationAction === 'cleanup' && mode === 'migrate') {
+                    // Akatsuki: the copy went through; the server passes the move on to the apps straight away
+                    // oxlint-disable-next-line no-await-in-loop
+                    await recordAkatsukiMigration(mangaToMigrate.id, mangaToMigrateTo.id);
+                }
 
                 // oxlint-disable-next-line no-await-in-loop
                 await Promise.all(actions.flatMap((action) => action[migrationAction]()));
