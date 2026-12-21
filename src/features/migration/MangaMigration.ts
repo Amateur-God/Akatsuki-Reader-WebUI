@@ -23,6 +23,7 @@ import type {
 import { getMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { t } from '@lingui/core/macro';
 import { makeToast } from '@/base/utils/Toast.ts';
+import { recordAkatsukiMigration } from '@/features/akatsuki/AkatsukiMigrations.ts';
 
 export class MangaMigration {
     static async migrate(
@@ -50,6 +51,11 @@ export class MangaMigration {
 
         if (migrateChapters && !mangaToMigrate.chapters) {
             throw new Error('MangaMigration::migrate: missing chapters data');
+        }
+
+        if (mode === 'migrate') {
+            // Akatsuki: the server passes it on to the apps straight away
+            await recordAkatsukiMigration(mangaToMigrate.id, mangaToMigrateTo.id);
         }
 
         // oxlint-disable-next-line unicorn/consistent-function-scoping
